@@ -59,11 +59,11 @@ footer img{height:70px;background:#fff;border-radius:10px;padding:6px 10px;margi
 .occb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;color:var(--navy);padding:12px 14px;cursor:pointer;font-family:inherit}
 .occb b{font-size:16px}.occb small{color:var(--mut);font-size:12.5px}.occb.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,143,203,.2)}
 .th{display:block;width:100%;aspect-ratio:16/6;border-radius:8px;background-size:cover;background-position:center;margin-bottom:6px}
-.th-n{background-image:url(card-blank.jpg?v=20261222b)}.th-c{background-image:url(card-blank-compleanno.jpg?v=20261222b)}.th-l{background-image:url(card-blank-libera.jpg?v=20261222b)}
+.th-n{background-image:url(card-blank.jpg?v=20261222c)}.th-c{background-image:url(card-blank-compleanno.jpg?v=20261222c)}.th-l{background-image:url(card-blank-libera.jpg?v=20261222c)}
 @media(max-width:700px){.occ{gap:8px}.occb{padding:8px}.occb b{font-size:13px}.occb small{font-size:11px}}
 .prev{max-width:980px;margin:0 auto}
 .gcwrap{position:relative;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(38,51,112,.25),0 0 0 1px var(--line);background:#fff}
-.gc{position:absolute;left:0;top:0;width:1200px;height:675px;transform-origin:0 0;overflow:hidden;font-family:Montserrat,system-ui,sans-serif;color:var(--navy);background:#fff url(card-blank.jpg?v=20261222b) center/cover;transition:background-image .2s}
+.gc{position:absolute;left:0;top:0;width:1200px;height:675px;transform-origin:0 0;overflow:hidden;font-family:Montserrat,system-ui,sans-serif;color:var(--navy);background:#fff url(card-blank.jpg?v=20261222c) center/cover;transition:background-image .2s}
 .gc .ga{position:absolute;font-size:20px;font-weight:700;white-space:nowrap}.gc .ga.ph{opacity:.4}
 .form{display:grid;gap:18px;max-width:980px;margin:26px auto 0;grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}@media(max-width:700px){.form{grid-template-columns:1fr}}
 label{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:6px}
@@ -87,7 +87,7 @@ small.h{color:var(--mut);font-size:12px;display:block;margin-top:4px}.req{color:
       <a class="cta" href="#crea">Crea la gift card</a>
       <p class="note">La compili in due minuti, ci scrivi su WhatsApp e ricevi il PDF via email.</p>
     </div>
-    <div class="mock"><img src="card-blank-libera.jpg?v=20261222b" alt="Gift card DNA Divers"></div>
+    <div class="mock"><img src="card-blank-libera.jpg?v=20261222c" alt="Gift card DNA Divers"></div>
   </div>
 </header>
 <div class="strip">Il mare chiama… Rispondi!</div>
@@ -194,7 +194,7 @@ track('view');
 let PRODUCTS=[{id:'battesimo',name:'Battesimo del mare'},{id:'openwater',name:'Corso Open Water Diver'}];
 function fillProd(){const s=$('f-prod'),cur=s.value;s.innerHTML=PRODUCTS.map(p=>'<option value="'+p.id+'">'+p.name.replace(/</g,'&lt;')+'</option>').join('');if(cur)s.value=cur;upd()}
 fetch(SB+'/rest/v1/rpc/dna_public_config',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:'{}'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.products)&&j.products.length){PRODUCTS=j.products;fillProd()}}).catch(()=>{});
-const OCC={natale:{bg:'card-blank.jpg?v=20261222b',ph:'Es. Buon Natale! Il mare ti aspetta.'},compleanno:{bg:'card-blank-compleanno.jpg?v=20261222b',ph:'Es. Buon compleanno! Un tuffo tutto per te.'},libera:{bg:'card-blank-libera.jpg?v=20261222b',ph:'Es. Per la tua prima volta nel blu.'}};
+const OCC={natale:{bg:'card-blank.jpg?v=20261222c',ph:'Es. Buon Natale! Il mare ti aspetta.'},compleanno:{bg:'card-blank-compleanno.jpg?v=20261222c',ph:'Es. Buon compleanno! Un tuffo tutto per te.'},libera:{bg:'card-blank-libera.jpg?v=20261222c',ph:'Es. Per la tua prima volta nel blu.'}};
 let occ='natale';
 function setOcc(o){if(o!==occ)track('card',o);occ=o;gc.style.backgroundImage='url('+OCC[o].bg+')';$('f-msg').placeholder=OCC[o].ph;document.querySelectorAll('.occb').forEach(b=>{const on=b.dataset.occ===o;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
 document.querySelectorAll('.occb').forEach(b=>b.addEventListener('click',()=>setOcc(b.dataset.occ)));
